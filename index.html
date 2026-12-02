@@ -7,37 +7,80 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="game-container">
-    <header class="game-header">
+  <div id="login-screen" class="login-screen">
+    <form id="login-form" class="login-card">
       <h1>🍎 Jogo da Memória</h1>
-      <div class="scoreboard">
-        <div class="score-box">
-          <span class="label">Pontuação</span>
-          <span id="score" class="value">0</span>
-        </div>
-        <div class="score-box">
-          <span class="label">Tentativas</span>
-          <span id="attempts" class="value">0</span>
-        </div>
-        <div class="score-box">
-          <span class="label">Pares</span>
-          <span id="pairs" class="value">0 / 8</span>
-        </div>
+      <p>Digite o nome dos dois jogadores para começar</p>
+      <div class="input-group">
+        <label for="mode-select">Modo de jogo</label>
+        <select id="mode-select">
+          <option value="duo">Em Dupla (2 Jogadores)</option>
+          <option value="solo">Sozinho (1 Jogador)</option>
+        </select>
       </div>
-    </header>
+      <div class="input-group">
+        <label for="p1-name-input">Jogador 1</label>
+        <input id="p1-name-input" type="text" placeholder="Nome do Jogador 1" maxlength="20" required>
+      </div>
+      <div id="p2-input-group" class="input-group">
+        <label for="p2-name-input">Jogador 2</label>
+        <input id="p2-name-input" type="text" placeholder="Nome do Jogador 2" maxlength="20" required>
+      </div>
+      <div class="input-group">
+        <label for="pairs-select">Quantidade de pares</label>
+        <select id="pairs-select">
+          <option value="8">8 pares (16 cartas)</option>
+          <option value="10">10 pares (20 cartas)</option>
+          <option value="15">15 pares (30 cartas)</option>
+          <option value="20">20 pares (40 cartas)</option>
+          <option value="25">25 pares (50 cartas)</option>
+        </select>
+      </div>
+      <button class="btn-primary" type="submit">Começar Jogo</button>
+    </form>
+  </div>
 
-    <section id="board" class="board" aria-label="Tabuleiro do jogo da memória"></section>
+  <div id="game-layout" class="layout hidden">
+    <main class="game-container">
+      <header class="game-header">
+        <h1>🍎 Jogo da Memória</h1>
+        <div class="scoreboard">
+          <div id="p1-box" class="score-box active">
+            <span id="p1-label" class="label">Jogador 1</span>
+            <span id="p1-score" class="value">0</span>
+          </div>
+          <div id="p2-box" class="score-box">
+            <span id="p2-label" class="label">Jogador 2</span>
+            <span id="p2-score" class="value">0</span>
+          </div>
+          <div class="score-box">
+            <span class="label">Pares</span>
+            <span id="pairs" class="value">0 / 12</span>
+          </div>
+        </div>
+      </header>
 
-    <button id="restart-btn" class="btn-secondary" type="button">Reiniciar Jogo</button>
-  </main>
+      <section id="board" class="board" aria-label="Tabuleiro do jogo da memória"></section>
+
+      <div class="actions">
+        <button id="restart-btn" class="btn-secondary" type="button">Reiniciar Partida</button>
+        <button id="change-names-btn" class="btn-secondary" type="button">Reiniciar Jogo</button>
+      </div>
+    </main>
+
+    <aside class="history-panel" aria-label="Histórico de pontuação">
+      <h2>Histórico de Pontuação</h2>
+      <ul id="history-list" class="history-list"></ul>
+    </aside>
+  </div>
 
   <div id="game-over-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-content">
-      <h2 id="modal-title">🎉 Parabéns!</h2>
-      <p>Você encontrou todas as frutas!</p>
+      <h2 id="modal-title">🎉 Fim de Jogo!</h2>
+      <p id="winner-text">Jogador 1 venceu!</p>
       <div class="final-stats">
-        <p>Pontuação final: <strong id="final-score">0</strong></p>
-        <p>Total de tentativas: <strong id="final-attempts">0</strong></p>
+        <p><span id="final-p1-name">Jogador 1</span>: <strong id="final-p1-score">0</strong> pts</p>
+        <p id="final-p2-row"><span id="final-p2-name">Jogador 2</span>: <strong id="final-p2-score">0</strong> pts</p>
       </div>
       <button id="play-again-btn" class="btn-primary" type="button">Jogar de Novo</button>
     </div>
